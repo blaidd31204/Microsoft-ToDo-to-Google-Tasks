@@ -7,7 +7,7 @@ Copy Microsoft To Do lists, active and completed tasks, and checklist items to a
 [Full setup and migration guide](docs/ToDoMigration_Complete_Guide.md) · [Known limitations](#supported-properties-and-limitations) · [Security](SECURITY.md) · [MIT license](LICENSE)
 
 > [!IMPORTANT]
-> **Release candidate v1.0.0-rc.1.** Earlier versions completed a live one-way migration. This generalized edition has passed offline tests; its live Windows/Python 3.13 and GitHub Actions validation is still pending. Use a fresh working folder and an empty receiving Google Tasks account. Run a pilot and verify the results before proceeding with a full migration. This is not a sync service or a tool for merging into an existing task collection.
+> **Release candidate v1.0.0-rc.1.** Earlier versions completed a live one-way migration. I have tested this generalized edition and it has passed offline tests; its live Windows/Python 3.13 and GitHub Actions validation is still pending. Use a fresh working folder and an empty receiving Google Tasks account. Run a pilot and verify the results before proceeding with a full migration. This is not a sync service or a tool for merging into an existing task collection.
 
 ## How it works
 
@@ -30,7 +30,7 @@ flowchart TD
     C -->|Final readback| G
 ```
 
-The Microsoft source is never altered by this utility. During import, only new Google lists and tasks are created; no existing tasks are deleted, moved or updated. The optional final cleanup changes only the notes of eligible imported tasks. The OAuth scopes themselves are broader than these program-level restrictions.
+This utility never alters the Microsoft source. During import, it only creates new Google lists and tasks; it does not delete, move, or update existing tasks. The optional final cleanup changes only the notes of eligible imported tasks. The OAuth scopes themselves are broader than these program-level restrictions.
 
 ### Features
 
