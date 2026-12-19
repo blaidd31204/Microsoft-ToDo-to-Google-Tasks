@@ -33,7 +33,8 @@ class DynamicTests(unittest.TestCase):
 
     def test_new_archive_and_configured_cleanup(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cfg=self.fixture(root);m.configure(root)
+            # Match the canonical root returned by the production root_dir().
+            root=Path(tmp).resolve(strict=True);cfg=self.fixture(root);m.configure(root)
             plan,issues,_,fp=m.read_plan(root)
             self.assertEqual(len(plan),2);self.assertEqual(sum(len(b["records"]) for b in plan),2)
             base={"event":"baseline","source":fp,"baseline_ids":["default"],"baseline_lists":[{"id":"default","title":"My Tasks"}]}
@@ -65,7 +66,8 @@ class DynamicTests(unittest.TestCase):
 
     def test_attachment_warning_requires_explicit_acceptance(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root=Path(tmp);cfg=self.fixture(root,True);m.configure(root)
+            # Match the canonical root returned by the production root_dir().
+            root=Path(tmp).resolve(strict=True);cfg=self.fixture(root,True);m.configure(root)
             with self.assertRaises(m.Stop):m.read_plan(root)
             cfg["accept_attachment_size_warnings"]=True;(root/"migration_config.json").write_text(json.dumps(cfg));m.configure(root)
             plan,_,_,_=m.read_plan(root)

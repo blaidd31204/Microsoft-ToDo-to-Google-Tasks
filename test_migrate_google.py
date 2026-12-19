@@ -41,7 +41,8 @@ class Tests(unittest.TestCase):
         self.assertRaises(m.Stop,m.part,"../drive")
     def test_read_plan(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(m,"SOURCE","inventory_fixture"):
-            root=Path(tmp); p=root/m.SOURCE; p.mkdir()
+            # Match the canonical root returned by the production root_dir().
+            root=Path(tmp).resolve(strict=True); p=root/m.SOURCE; p.mkdir()
             def write(name,rows):
                 (p/name).write_text("".join(json.dumps(r)+"\n" for r in rows),encoding="utf-8")
             write("microsoft_lists.jsonl",[{"id":"l","displayName":"List","isShared":True,"isOwner":True}])
