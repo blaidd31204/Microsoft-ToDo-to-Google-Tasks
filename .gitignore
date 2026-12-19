@@ -1,0 +1,52 @@
+# Python and tooling
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+htmlcov/
+
+# OAuth credentials and local secrets
+google_credentials.json
+credentials.json
+client_secret*.json
+microsoft_config.json
+token.json
+tokens.json
+*.pem
+*.key
+.env
+.env.*
+
+# Local migration configuration and exports
+migration_config.json
+inventory_*/
+microsoft_*.jsonl
+errors.jsonl
+inventory.html
+inventory.csv
+summary.json
+sha256.txt
+attachment_*.bin
+attachments/
+backup/
+backups/
+google_migration_journal.jsonl
+google_migration.lock
+google_preview_*.json
+google_compatibility_*.json
+google_notes_cleanup_*.json
+google_notes_cleanup_*.jsonl
+manual_review_*.html
+
+# OS / editor / local distribution artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+dist/
+build/
+*.zip
